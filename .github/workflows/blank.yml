@@ -8,7 +8,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Распаковать проект
-        run: unzip -o pseudoboot.zip
+        run: |
+          unzip -o pseudoboot.zip
+          if [ ! -f settings.gradle ]; then
+            inner=$(find . -name settings.gradle | head -n1)
+            dir=$(dirname "$inner")
+            cp -a "$dir"/. .
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
